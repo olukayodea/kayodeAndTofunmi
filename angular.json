@@ -70,18 +70,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "kayodeAndTofunmi:build"
+            "buildTarget": "kayodeAndTofunmi:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "kayodeAndTofunmi:build:production"
+              "buildTarget": "kayodeAndTofunmi:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "kayodeAndTofunmi:build"
+            "buildTarget": "kayodeAndTofunmi:build"
           }
         },
         "test": {
