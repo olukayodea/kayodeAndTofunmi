@@ -1,0 +1,72 @@
+<!-- Top Navbar -->
+<app-nav-bar></app-nav-bar>
+
+
+<!-- QR Code Scanner -->
+<div class="scanner-container w-50 mx-auto mb-4">
+<zxing-scanner
+    (scanSuccess)="onQrScan($event)">
+</zxing-scanner>
+<p class="mt-2 text-muted">Scan a QR code to search automatically</p>
+</div>
+
+<!-- Search Section -->
+<div class="container mt-5 text-center">
+  <div class="input-group input-group-lg w-50 mx-auto shadow-sm">
+
+    <input
+      type="text"
+      class="form-control"
+      [(ngModel)]="searchText"
+      placeholder="Search..."
+      (input)="onSearchInput()"
+    />
+    <!-- Clear button (shows only when text is typed) -->
+    <button
+      *ngIf="searchText"
+      class="btn btn-outline-secondary"
+      type="button"
+      (click)="clearSearch()"
+    >
+      ✕
+    </button>
+    <button class="btn btn-primary" type="button" (click)="onSearchClick()">Search</button>
+
+
+  </div>
+</div>
+
+<!-- Table Section -->
+<div class="container mt-5">
+<div class="table-responsive shadow-sm">
+    <table class="table table-bordered table-hover text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Extras</th>
+            <th>RSVP</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        <tr *ngFor="let guest of guestList; let i = index">
+            <td>{{i+1}}</td>
+            <td><a [routerLink]="['/validate/', guest.code]">{{guest.code}}</a>
+                <button class="btn btn-sm btn-outline-secondary ms-2" (click)="copyToClipboard( guest.code)">
+                <i class="bi" [ngClass]="copied ? 'bi-clipboard-check text-success' : 'bi-clipboard'"></i>
+            </button></td>
+            <td>{{guest.name}}</td>
+            <td>{{guest.phone}}</td>
+            <td>{{guest.extras}}</td>
+            <td>{{guest.rsvp}}</td>
+        </tr>
+    </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+<app-pagination [url]='pageUrl' [counts]='count'(refresh)="listUsers($event, searchText)"></app-pagination>
+</div>
