@@ -1,0 +1,72 @@
+<!-- Top Navbar -->
+<app-nav-bar></app-nav-bar>
+
+<div class="container mt-4">
+  <!-- Back button -->
+  <button class="btn btn-secondary mb-3" (click)="goBack()">← Back</button>
+
+  <!-- Table -->
+  <div class="table-responsive shadow-sm">
+    <table class="table table-bordered table-hover align-middle">
+      <tbody>
+        <tr>
+            <td width="20%" class="table-dark">Code</td>
+            <td>{{guestData.code}}</td>
+        </tr>
+        <tr>
+            <td width="20%" class="table-dark">Name</td>
+            <td>{{guestData.name}}</td>
+        </tr>
+        <tr>
+            <td width="20%" class="table-dark">Phone</td>
+            <td>{{guestData.phone}}</td>
+        </tr>
+        <tr>
+            <td width="20%" class="table-dark">Group RSVP</td>
+            <td>{{ guestData.rsvp == 1 ? "Yes" : "No" }}</td>
+        </tr>
+        <tr>
+            <td width="20%" class="table-dark">Total in Group</td>
+            <td>{{ guestData.extras + 1 }}</td>
+        </tr>
+        <tr>
+            <td width="20%" class="table-dark">Invite URL</td>
+            <td>{{ weddingUrl }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <H3>Check Ins</H3>
+    <div class="table-responsive shadow-sm">
+      <table class="table table-bordered table-hover text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Guest</th>
+            <th>Assigned Table</th>
+            <th>&nbsp;</th>
+          </tr>
+        </thead>
+        <tbody>
+            <!-- First Loop -->
+            <tr *ngFor="let guest of guestData.checledIn; let i = index">
+                <td>{{ i + 2 }}</td>
+                <td>{{guest.name}}</td>
+                <td>{{guest.table_name}}</td>
+                <td>
+                    <ng-container *ngIf="guest.checked_in == 1; else showCheckinButton">
+                        <button class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Checked In
+                        </button>
+                    </ng-container>
+                    <ng-template #showCheckinButton>
+                        <button (click)="checkinGuest(guest.ref)">
+                            Check In
+                        </button>
+                    </ng-template>
+                </td>
+            </tr>
+        </tbody>
+      </table>
+  </div>
+</div>
