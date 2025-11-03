@@ -210,7 +210,22 @@ export class ApiService {
     return responseData;
   }
   
-  
+  createGuest(data): Observable<Guests> {
+    var token = this.getToken();
+    var gateway_passcode = btoa(this.product_key + "_" + token);
+
+    // request headers
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer '+gateway_passcode,
+        'key': this.product_key.toString()
+      })
+    }
+    const responseData = this.post(this.baseUrl + 'wedding/create', JSON.stringify(data), httpOptions);
+
+    return responseData;
+  }
   
   /**
    * POST Request

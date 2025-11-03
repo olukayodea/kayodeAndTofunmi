@@ -1,10 +1,11 @@
-import { Counts, Error } from './data';
+import { Counts, Error, Records } from './data';
 
 export class Guests {
     success: true|false;
     results: string;
     error: Error;
     counts: Counts;
+    record: Records;
     data: GuestsData[] = [];
 }
 
@@ -16,16 +17,17 @@ export class OneGust {
 }
 
 export class GuestsData {
-    ref: number;
-    code: number;
-    name: string;
-    phone: string;
-    email: string;
-    extras: number;
-    rsvp: number;
-    checledIn: GuestCheckIn[];
-    create_time: string;
-    modify_time: string;
+  ref: number;
+  code: number;
+  name: string;
+  nickname: string;
+  phone: string;
+  email: string;
+  extras: number;
+  rsvp: number;
+  checledIn: GuestCheckIn[];
+  create_time: string;
+  modify_time: string;
 }
 
 export class GuestCheckIn {

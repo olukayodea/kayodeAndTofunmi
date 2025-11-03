@@ -27,6 +27,11 @@ export class Counts {
     totalRows: number;
 }
     
+export class Records {
+    done: number;
+    error: number;
+}
+    
 export class Error {
     code: number;
     message: string;

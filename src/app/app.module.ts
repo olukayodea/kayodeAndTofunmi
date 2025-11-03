@@ -16,6 +16,7 @@ import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { SeatMapComponent } from './seat-map/seat-map.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { PaginationComponent } from './pagination/pagination.component';
+import { NewComponent } from './new/new.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { PaginationComponent } from './pagination/pagination.component';
     InviteComponent,
     GuestListComponent,
     ValidateComponent,
+    NewComponent,
     NavBarComponent,
     SeatMapComponent,
     PaginationComponent

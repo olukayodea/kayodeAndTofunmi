@@ -1,1 +1,110 @@
-<p>new works!</p>
+<!-- Top Navbar -->
+<app-nav-bar></app-nav-bar>
+
+
+<!-- Search / Form Section -->
+<div class="container mt-5 text-center">
+  <form [formGroup]="dataForm" class="w-50 mx-auto shadow-sm p-4 bg-white rounded-3">
+    <h4 class="mb-4 text-primary fw-semibold">Guest Information</h4>
+
+    <!-- Name -->
+    <div class="form-floating mb-3">
+        <input type="text" formControlName="name" id="name" [ngClass]="(name.invalid && (name.dirty || name.touched)) ? 'form-control is-invalid' : (name.valid)? 'form-control is-valid':'form-control'" class="form-control" placeholder="Full Name" />
+        <label for="name">Full Name</label>
+      
+        <div *ngIf="name.invalid && (name.dirty || name.touched)" class="invalid-feedback">
+            <div *ngIf="name.errors.required">Full name is required</div>
+        </div>
+    </div>
+
+    <!-- Name -->
+    <div class="form-floating mb-3">
+        <input type="text" formControlName="nickname" id="nickname" class="form-control" placeholder="Nick name (Optional)" />
+        <label for="name">Nick name (Optional)</label>
+    </div>
+
+    <!-- Email -->
+    <div class="form-floating mb-3">
+        <input type="email" formControlName="email" id="email" [ngClass]="(email.invalid && (email.dirty || email.touched)) ? 'form-control is-invalid' : (email.valid)? 'form-control is-valid':'form-control'" class="form-control" placeholder="Email Address" />
+        <label for="email">Email Address</label>
+      
+        <div *ngIf="email.invalid && (email.dirty || email.touched)" class="invalid-feedback">
+            <div *ngIf="email.errors.email">E-mail address is required</div>
+        </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-floating mb-4">
+        <input type="tel" formControlName="phone" id="phone" [ngClass]="(phone.invalid && (phone.dirty || phone.touched)) ? 'form-control is-invalid' : (phone.valid)? 'form-control is-valid':'form-control'" class="form-control" placeholder="Phone Number" (input)="formatPhoneNumber(dataForm, 'phone')" />
+        <label for="phone">Phone Number +x (xxx) xxx xxxx</label>
+
+        <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="invalid-feedback">
+            <div *ngIf="phone.errors.required">Phone number is required</div>
+        </div>
+    </div>
+
+    <!-- Extras -->
+    <div class="form-floating mb-4">
+        <input type="number" formControlName="extras" id="extras" [ngClass]="(extras.invalid && (extras.dirty || extras.touched)) ? 'form-control is-invalid' : (extras.valid)? 'form-control is-valid':'form-control'" class="form-control" placeholder="Number of Extras" />
+        <label for="extras">Number of Extras</label>
+
+        <div *ngIf="extras.invalid && (extras.dirty || extras.touched)" class="invalid-feedback">
+            <div *ngIf="extras.errors.required">Number of extras is required</div>
+            <div *ngIf="extras.errors.min">Number of extras cannot be negative</div>
+        </div>
+    </div>
+
+    <div class="card-footer">
+        <input type="hidden" formControlName="ref" id="ref">
+        <button type="submit" [disabled]="!dataForm.valid || dataForm.pending || processing" (click)="onCreate()" class="btn btn-primary">{{buttonText}}</button>&nbsp;
+    </div>
+  </form>
+
+  <!-- upload.component.html -->
+<div class="container mt-5 text-center">
+  <input
+    type="file"
+    accept=".csv"
+    (change)="onFileSelected($event)"
+    class="form-control w-50 mx-auto"
+  />
+
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3 w-50 mx-auto">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="csvData.length" class="mt-4">
+    <h5>Preview:</h5>
+    <table class="table table-bordered table-sm w-75 mx-auto">
+      <thead>
+        <tr>
+          <th *ngFor="let header of csvHeaders">{{ header }}</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let row of csvData"
+          [ngClass]="{ 'table-danger': !row.isValid }"
+        >
+          <td *ngFor="let header of csvHeaders">{{ row[header] }}</td>
+          <td>
+            <span *ngIf="row.isValid" class="text-success">✅ Valid</span>
+            <span *ngIf="!row.isValid" class="text-danger">❌ Invalid</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button
+      class="btn btn-success" *ngIf="submit"
+      (click)="uploadCsvData()"
+      [disabled]="processing"
+    >
+        {{ bulkButtonText }}
+    </button>
+  </div>
+</div>
+
+
+</div>

@@ -63,6 +63,9 @@
             <td>{{guest.extras}}</td>
             <td>{{guest.rsvp}}</td>
         </tr>
+        <tr *ngIf="guestList.length == 0">
+            <td colspan="6" class="text-center">No record to show</td>
+        </tr>
     </tbody>
     </table>
 </div>
