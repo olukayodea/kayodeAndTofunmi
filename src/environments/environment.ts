@@ -3,7 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  baseURL: 'http://localhost:4200',
+  apiURL: 'http://127.0.0.1/skrinad/api/2.1/',
+  localKey: 'lQiqiv58A7lOQlVc'
 };
 
 /*
