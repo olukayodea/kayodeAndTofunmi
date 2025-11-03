@@ -1,4 +1,83 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Ensure container stretches full height */
+.full-height {
+  height: 100vh;
+}
+
+.bg-custom {
+  background-color: #F7E6CA !important;
+}
+
+/* Custom button theme: Sage Green */
+.bg-custom-sage {
+  background-color: #B2AC88 !important;
+  color: #fff !important;   /* white text for contrast */
+  border: none !important;
+}
+
+/* Hover/Focus states: darker sage */
+.bg-custom-sage:hover,
+.bg-custom-sage:focus {
+  background-color: #8d896c !important; /* slightly darker shade */
+  color: #fff !important;
+}
+
+/* Dusty Rose shadow */
+.shadow-custom {
+  box-shadow: 0 8px 20px rgba(187, 132, 132, 0.6) !important;
+}
+
+/* Background behind everything */
+.bg-dusty {
+  background-color: #BB8484; /* Dusty Rose */
+}
+
+/* Custom shadow */
+.shadow-custom {
+  box-shadow: 0 8px 20px rgba(187, 132, 132, 0.6);
+}
+
+/* Letter-style box */
+.letter-box {
+  background-color: #F7E6CA; /* Light beige */
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(187, 132, 132, 0.5);
+  max-width: 500px;
+  text-align: center;
+}
+
+
+/* Responsive sizing */
+.responsive-img {
+  max-width: 100%;   /* default mobile */
+  max-height: 70vh;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .responsive-img {
+    max-width: 400px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .responsive-img {
+    max-width: 600px;
+  }
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;   /* adjust size as needed */
+  font-weight: normal;
+  color: #6B4226;    /* optional: a warm brown for contrast */
+}
