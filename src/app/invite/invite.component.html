@@ -1,0 +1,36 @@
+<div class="container-fluid full-height bg-dusty d-flex align-items-center justify-content-center">
+  <div class="row w-100 h-100">
+    
+    <!-- Left: Invitation Image -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center p-4">
+      <div class="bg-white rounded shadow-custom p-2">
+        <img src="/assets/bg.jpg" alt="Invitation" class="img-fluid rounded">
+      </div>
+    </div>
+
+    <!-- Right: Letter Section -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center p-4">
+      <div class="letter-box">
+        <h2 class="text-center">Dear {{guestData.name}},</h2>
+        <p class="text-center">
+          We are delighted to invite you to celebrate our special day with us. We know you could be anywhere else, but your presence will mean the world to us.<br><br>
+          Colours of the day: Dusty rose, Champagne & Sage green<br><br>
+          This invite admits you {{guestInfo}}.
+        </p>
+        <p class="text-center">
+            <img *ngIf="qrCodeDataUrl" [src]="qrCodeDataUrl" alt="QR Code" class="img-fluid rounded"><br>{{inviteCode}}
+        </p>
+        <p class="text-center signature">— Oluwatofunmi &amp; Olukayode</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RSVP Button -->
+<button
+  *ngIf="!hasRSVPed"
+  class="btn btn-success btn-lg rsvp-btn shadow-custom"
+  (click)="submitRSVP()">
+  RSVP Now 💌
+</button>
