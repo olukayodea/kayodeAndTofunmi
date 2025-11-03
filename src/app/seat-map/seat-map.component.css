@@ -1,0 +1,94 @@
+.guest-list {
+  background: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  min-height: 60vh;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.guest-item {
+  background-color: #B2AC88;
+  color: white;
+  padding: 8px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  cursor: grab;
+  text-align: center;
+}
+
+.table-box {
+  background: #F7E6CA;
+  border: 2px solid #BB8484;
+  border-radius: 10px;
+  padding: 8px;
+  width: 22%;
+  margin: 1%;
+  float: left;
+}
+
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.table-title {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.seat-dropzone {
+  background: #fff;
+  border: 1px dashed #BB8484;
+  border-radius: 6px;
+  min-height: 100px;
+  padding: 5px;
+}
+
+.seat-dropzone .guest-item {
+  background-color: #8d896c;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.guest-item:hover {
+  transform: scale(1.03);
+  transition: transform 0.15s ease-in-out;
+}
+
+.seat-dropzone {
+  background: #fff;
+  border: 1px dashed #BB8484;
+  border-radius: 6px;
+  min-height: 100px;
+  padding: 5px;
+  transition: 0.3s ease;
+}
+
+/* Highlight drop zones when a draggable item is hovering */
+.cdk-drop-list-dragging {
+  transition: 0.3s ease;
+}
+
+/* Applies when a draggable item enters the drop zone */
+.cdk-drop-list-receiving {
+  background-color: rgba(178, 172, 136, 0.25); /* Sage green tint */
+  border: 2px dashed #bb8484; /* Dusty rose border */
+  box-shadow: 0 0 12px rgba(187, 132, 132, 0.5);
+}
+
+/* Optional: highlight dragged item */
+.cdk-drag-preview {
+  background-color: #B2AC88 !important;
+  color: white;
+  border-radius: 6px;
+  padding: 6px 10px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Slight opacity of the original element while dragging */
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
