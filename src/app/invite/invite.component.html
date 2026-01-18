@@ -11,7 +11,7 @@
     <!-- Right: Letter Section -->
     <div class="col-md-6 d-flex align-items-center justify-content-center p-4">
       <div class="letter-box">
-        <h2 class="text-center">Dear {{guestData.name}},</h2>
+        <h2 class="text-center">Dear {{getNickname()}},</h2>
         <p class="text-center">
           We are delighted to invite you to celebrate our special day with us. We know you could be anywhere else, but your presence will mean the world to us.<br><br>
           Colours of the day: Dusty rose, Champagne & Sage green<br><br>
@@ -32,5 +32,5 @@
   *ngIf="!hasRSVPed"
   class="btn btn-success btn-lg rsvp-btn shadow-custom"
   (click)="submitRSVP()">
-  RSVP Now 💌
+  RSVP: Yes 💌
 </button>

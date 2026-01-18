@@ -75,7 +75,6 @@ export class GuestListComponent implements OnInit {
   }
 
   clearSearch() {
-    this.searchText = '';
     this.listUsers(this.page);
   }
 

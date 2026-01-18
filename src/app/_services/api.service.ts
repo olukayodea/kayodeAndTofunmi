@@ -164,6 +164,23 @@ export class ApiService {
     return responseData;
   }
 
+  rsvpUpdate(data): Observable<Guests> {
+    var token = this.getToken();
+    var gateway_passcode = btoa(this.product_key + "_" + token);
+
+    // request headers
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer '+gateway_passcode,
+        'key': this.product_key.toString()
+      })
+    }
+    const responseData = this.put(this.baseUrl + 'wedding/rsvp', JSON.stringify(data), httpOptions);
+
+    return responseData;
+  }
+
   getGuestPublic(id:number): Observable<OneGust> {
     // request headers
     const httpOptions = {

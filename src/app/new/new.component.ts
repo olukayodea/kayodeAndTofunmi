@@ -178,6 +178,7 @@ export class NewComponent {
   }
 
   private isValidEmail(email: string): boolean {
+    if (!email) return true; // Allow empty emails
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   }

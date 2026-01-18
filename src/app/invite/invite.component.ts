@@ -41,9 +41,24 @@ export class InviteComponent implements OnInit {
 
   submitRSVP() {
     // Example: Save to backend or local storage
-    localStorage.setItem('rsvpDone', 'true');
-    this.hasRSVPed = true;
-    alert('Thank you for your RSVP! 🎉');
+
+    var data: object = {
+      code: this.inviteCode,
+      rsvp: "yes"
+    };
+
+    this.apiService.rsvpUpdate(data).subscribe(
+      data => {
+        if (data.success == true) {
+          this.hasRSVPed = true;
+          this.notifyService.showSuccess("RSVP submitted successfully!", "RSVP")
+        } else {
+          this.hasRSVPed = false;
+          this.notifyService.showError("Could not RSVP at the moment", "RSVP")
+        }
+      }
+    );
+
   }
 
   async ngOnInit(): Promise<void> {
@@ -61,7 +76,6 @@ export class InviteComponent implements OnInit {
       this.notifyService.showError("Invalid Invite", "Error")
       this.router.navigate(['/details']);
     }
-    this.hasRSVPed = localStorage.getItem('rsvpDone') === 'true';
   }
 
   getGuest() {
@@ -75,6 +89,7 @@ export class InviteComponent implements OnInit {
           if (this.guestData.extras > 0) {
             this.guestInfo = "and " + this.guestData.extras + " other guest" + (this.guestData.extras > 1 ? "s" : "");
           } 
+          this.hasRSVPed = (this.guestData.rsvp > 0) ? true : false;
         } else {
           this.notifyService.showError(data.error.message, "Error")
           this.router.navigate(['/details']);
@@ -94,5 +109,9 @@ export class InviteComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe( params => {
         this.queryParams = params;
     });
+  }
+
+  getNickname() {
+    return this.guestData.nickname || this.guestData.name;
   }
 }
